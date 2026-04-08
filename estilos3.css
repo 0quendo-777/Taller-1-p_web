@@ -1,0 +1,143 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #0a0a0d;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.calc-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 2rem 0;
+}
+
+.calc {
+  background: #141417;
+  border-radius: 24px;
+  border: 1px solid #2a2a33;
+  padding: 24px;
+  width: 300px;
+  box-shadow:
+    0 0 0 1px #0a0a0c,
+    0 32px 80px rgba(0, 0, 0, 0.8);
+}
+
+/* ── Display ── */
+.display {
+  background: #0d0d10;
+  border-radius: 14px;
+  border: 1px solid #222228;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  text-align: right;
+}
+
+.expr {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  color: #555566;
+  min-height: 18px;
+  margin-bottom: 6px;
+  letter-spacing: 0.05em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.result {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 2.4rem;
+  color: #e8e6ff;
+  line-height: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+
+.result.flash {
+  color: #9f8fff;
+}
+
+/* ── Grid ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+/* ── Botones ── */
+.btn {
+  background: #1e1e25;
+  border: 1px solid #2a2a35;
+  border-radius: 12px;
+  color: #c8c6e0;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 0;
+  height: 56px;
+  cursor: pointer;
+  transition: background 0.12s, transform 0.08s, border-color 0.12s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn:hover {
+  background: #26262f;
+  border-color: #3a3a48;
+}
+
+.btn:active {
+  transform: scale(0.93);
+  background: #2e2e3a;
+}
+
+/* Operadores */
+.btn.op {
+  background: #1e1c30;
+  border-color: rgba(53, 48, 170, 0.25);
+  color: #9f8fff;
+}
+
+.btn.op:hover {
+  background: #252240;
+  border-color: rgba(85, 80, 204, 0.4);
+}
+
+/* Igual */
+.btn.eq {
+  background: #3730a3;
+  border-color: #4f46e5;
+  color: #e0deff;
+  grid-column: span 2;
+}
+
+.btn.eq:hover {
+  background: #4338ca;
+}
+
+/* Clear */
+.btn.clear {
+  background: #2a1a1a;
+  border-color: rgba(127, 29, 29, 0.25);
+  color: #f87171;
+}
+
+.btn.clear:hover {
+  background: #3a2020;
+}
+
+/* Cero ancho doble */
+.btn.zero {
+  grid-column: span 2;
+}
